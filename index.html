@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Menu Bar</title>
+    <style>
+
+        body{
+            margin:0;
+            font-family:Arial, sans-serif;
+        }
+
+        /* Hidden Checkbox */
+        #menu-toggle{
+            display:none;
+        }
+
+        /* Hamburger Button */
+        .menu-btn{
+            position:fixed;
+            top:15px;
+            left:20px;
+            font-size:30px;
+            cursor:pointer;
+            z-index:2;
+        }
+
+        /* Show ☰ by default */
+        .menu-btn::before{
+            content:"☰";
+        }
+
+        /* When checked show X */
+        #menu-toggle:checked + .menu-btn::before{
+            content:"✖";
+        }
+
+        /* Sidebar */
+        .sidebar{
+            position:fixed;
+            left:-250px;
+            top:0;
+            width:250px;
+            height:100%;
+            background:black;
+            padding-top:70px;
+            transition:0.3s;
+        }
+
+        .sidebar a{
+            display:block;
+            color:white;
+            padding:15px;
+            text-decoration:none;
+        }
+
+        .sidebar a:hover{
+            background:gray;
+        }
+
+        /* Show sidebar */
+        #menu-toggle:checked ~ .sidebar{
+            left:0;
+        }
+
+        /* Page Content */
+        .content{
+            padding:80px 40px;
+            text-align:center;
+        }
+
+    </style>
+</head>
+<body>
+
+<input type="checkbox" id="menu-toggle">
+<label for="menu-toggle" class="menu-btn"></label>
+
+<div class="sidebar">
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Services</a>
+    <a href="#">Contact</a>
+</div>
+
+<div class="content">
+    <h1>Welcome To My Website</h1>
+    <p>Animated Sidebar Navigation Menu Here</p>
+</div>
+
+</body>
+</html>
